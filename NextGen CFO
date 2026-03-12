@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>NextGen CFO - Shaping Financial Leaders</title>
+    
+    <!-- React & React Router Dependencies -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#192f43",
+                        "accent-red": "#e63946",
+                        "accent-orange": "#f4a261",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#14191e",
+                        "primary-orange": "#f39200",
+                        "accent": "#f97316"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light text-slate-900 dark:bg-background-dark dark:text-slate-100 antialiased">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Components ---
+
+        const Header = ({ isLoggedIn = false }) => {
+            return (
+                <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 md:px-20 py-4 bg-white dark:bg-background-dark sticky top-0 z-50">
+                    <Link to="/" className="flex items-center gap-4 text-primary dark:text-slate-100">
+                        <div className="size-10 flex items-center justify-center rounded-lg bg-primary text-white">
+                            <span className="material-symbols-outlined text-2xl">account_balance</span>
+                        </div>
+                        <h2 className="text-primary dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">NextGen CFO</h2>
+                    </Link>
+                    <div className="flex flex-1 justify-end gap-8 items-center">
+                        <nav className="hidden md:flex items-center gap-9">
+                            <Link to="/" className="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors">Home</Link>
+                            <Link to="/catalog" className="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors">Courses</Link>
+                            <Link to="/about" className="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors">About</Link>
+                        </nav>
+                        {isLoggedIn ? (
+                            <div className="flex gap-4 items-center">
+                                <Link to="/videos" className="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100">
+                                    <span className="material-symbols-outlined text-[20px]">play_circle</span>
+                                </Link>
+                                <div className="size-10 rounded-full border-2 border-primary/20 p-0.5 overflow-hidden">
+                                    <img className="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2NM7X5fiOW3MJmt63_Q7136SED5ILRPZNg5I7MyBqMSbve_ISDST0MBQ5Obal3gPJRN413U2ud7Ar45wWqXqauHy72P_cWCF63Br0QP_GPSoBX41iSbW0HursQ8A9zNXQMrpC-d8HZiwoLRVPdrXkfa7KaS8si1hxyABK5Rm5VAG74KxBxzLkfSH83sBfJ2sZ_0uVfeUnoeOl-Y1UOMlM3NX9hQmUzDbdhPtGBGGTmQuutoWqHA4kmw7AP-_14ikNVL2rHXnHhzvt" alt="Profile" />
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="flex items-center gap-4">
+                                <Link to="/login" className="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 text-white text-sm font-bold transition-all bg-accent-orange hover:bg-accent-orange/90">
+                                    <span>Login</span>
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+                </header>
+            );
+        };
+
+        const Footer = () => {
+            return (
+                <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+                    <div className="max-w-7xl mx-auto px-6 md:px-20">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                            <div className="flex flex-col gap-6 col-span-1 md:col-span-1">
+                                <div className="flex items-center gap-2 text-primary dark:text-slate-100">
+                                    <span className="material-symbols-outlined text-2xl">account_balance</span>
+                                    <span className="text-xl font-bold">NextGen CFO</span>
+                                </div>
+                                <p className="text-slate-500 text-sm leading-relaxed">
+                                    Empowering the next generation of financial leaders with world-class training and mentorship.
+                                </p>
+                            </div>
+                            <div>
+                                <h5 className="text-slate-900 dark:text-slate-100 font-bold mb-6">Quick Links</h5>
+                                <ul className="flex flex-col gap-4 text-sm text-slate-500">
+                                    <li><Link to="/" className="hover:text-primary dark:hover:text-white transition-colors">Home</Link></li>
+                                    <li><Link to="/catalog" className="hover:text-primary dark:hover:text-white transition-colors">Course Catalog</Link></li>
+                                    <li><Link to="/about" className="hover:text-primary dark:hover:text-white transition-colors">About Us</Link></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div className="border-t border-slate-100 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                            <p className="text-slate-400 text-xs text-center md:text-left">
+                                © 2024 NextGen CFO Leadership Institute. All rights reserved.
+                            </p>
+                            <div className="flex gap-8 text-xs text-slate-400">
+                                <a className="hover:underline" href="#">Privacy Policy</a>
+                                <a className="hover:underline" href="#">Terms of Service</a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            );
+        };
+
+        // --- Screens ---
+
+        const HomePage = () => {
+            return (
+                <div className="flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+                    <Header />
+                    <main className="flex-1">
+                        <div className="max-w-7xl mx-auto px-6 md:px-20 py-12 md:py-20">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                                <div className="flex flex-col gap-8 order-2 lg:order-1">
+                                    <div className="flex flex-col gap-4">
+                                        <span className="text-accent-red font-bold tracking-widest uppercase text-xs">Empowering Future Leaders</span>
+                                        <h1 className="text-slate-900 dark:text-white font-black leading-tight tracking-tight text-5xl md:text-7xl">
+                                            Shaping the CFO Success Stories of Tomorrow
+                                        </h1>
+                                        <p className="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-normal leading-relaxed max-w-xl">
+                                            Master the financial leadership skills required to lead modern enterprises with our expert-led, industry-recognized training programs.
+                                        </p>
+                                    </div>
+                                    <div className="flex flex-wrap gap-4">
+                                        <Link to="/catalog" className="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 md:h-14 px-8 text-white text-base font-bold shadow-lg hover:scale-[1.02] transition-transform bg-accent-orange shadow-accent-orange/20">
+                                            <span>Explore Courses</span>
+                                        </Link>
+                                        <Link to="/about" className="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 md:h-14 px-8 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-base font-bold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                                            <span>Learn More</span>
+                                        </Link>
+                                    </div>
+                                </div>
+                                <div className="order-1 lg:order-2">
+                                    <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+                                        <img alt="Professional financial leader" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0fx0DDTSCBBRFJmrfIOpGoqbjzzYX-Tpq0YypYm4tkUSEEOghR97BqfN53lD564-AlahQc0rOWRotFrIUXC_yIkmgQJwuLdhmOnFy89VYaBsfgoTQbnQUn52fkEmM8NM-Ph_1Mmm4RU9vkGH41q6O8LiJ2IF5xhnwz1srczrE7AJJ11_bdnFsSTyvekICAKHc70ck7q5SnjmuiTDhbghKBU-kRbBSEIbdMwUAP_yMixT5rw8-uUZ0Z_Bk6iFHstupS9tmP_8bgYqc"/>
+                                        <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const LoginPage = () => {
+            const navigate = useNavigate();
+            const handleLogin = (e) => {
+                e.preventDefault();
+                navigate('/catalog');
+            };
+
+            return (
+                <div className="flex min-h-screen">
+                    <div className="hidden lg:flex lg:w-1/2 relative flex-col justify-between bg-primary p-12 text-white">
+                        <Link to="/" className="z-10 flex items-center gap-3">
+                            <div className="size-8 text-white">
+                                <span className="material-symbols-outlined text-4xl">account_balance</span>
+                            </div>
+                            <h1 className="text-2xl font-bold tracking-tight">NextGen CFO</h1>
+                        </Link>
+                        <div className="z-10 mb-20 max-w-lg">
+                            <p className="text-4xl font-semibold leading-tight mb-6" style={{fontSize: '3rem', lineHeight: 1.1}}>"Empowering the next generation of financial leaders to shape the future of global enterprise."</p>
+                            <div className="h-1 w-20 bg-white/30 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div className="flex flex-1 flex-col justify-center px-6 py-12 lg:px-24 bg-background-light dark:bg-background-dark">
+                        <div className="mx-auto w-full max-w-md">
+                            <div className="mb-10">
+                                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white" style={{fontSize: '2.5rem', lineHeight: 1.1}}>Welcome back</h2>
+                                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Please enter your credentials to access your dashboard.</p>
+                            </div>
+                            <form onSubmit={handleLogin} className="space-y-6">
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5" htmlFor="email">Email address</label>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                            <span className="material-symbols-outlined text-slate-400 text-lg">mail</span>
+                                        </div>
+                                        <input className="block w-full pl-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-4 text-slate-900 dark:text-white shadow-sm focus:ring-2 focus:ring-primary" id="email" placeholder="cfo@example.com" type="email" required />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5" htmlFor="password">Password</label>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                            <span className="material-symbols-outlined text-slate-400 text-lg">lock</span>
+                                        </div>
+                                        <input className="block w-full pl-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-4 text-slate-900 dark:text-white shadow-sm focus:ring-2 focus:ring-primary" id="password" type="password" placeholder="••••••••" required />
+                                    </div>
+                                </div>
+                                <div>
+                                    <button className="flex w-full justify-center rounded-lg px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors bg-primary-orange hover:bg-primary-orange/90" type="submit">
+                                        Sign in to Dashboard
+                                    </button>
+                                </div>
+                            </form>
+                            <div className="mt-8 flex justify-center">
+                                <Link to="/" className="text-sm font-medium text-primary dark:text-slate-300 hover:underline">Back to Home</Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const CatalogPage = () => {
+            const navigate = useNavigate();
+
+            return (
+                <div className="flex min-h-screen w-full flex-col">
+                    <Header isLoggedIn={true} />
+                    <main className="flex flex-1 justify-center py-8 md:py-12 px-4 md:px-10">
+                        <div className="flex flex-col max-w-[1200px] flex-1">
+                            <div className="flex flex-col gap-4 mb-8">
+                                <h1 className="text-slate-900 dark:text-slate-100 leading-tight tracking-tight text-5xl md:text-7xl font-[900]">Expert Courses</h1>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                {/* Course Card */}
+                                <div className="flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+                                    <div className="relative w-full aspect-video overflow-hidden">
+                                        <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPQLvHJXyL1J17CPJUZKXK4-Dk-7hIxygisbBeQETeZDu8OAOB-rI9mtI7-YbGcOJiIXwmDZsUnpacmKzKXmKkRZpSIXbsckHRM963AsGStluCsJzjnBctYTT_dC4khJHfGFRPdFCBgtsb_q-Oe9gQ_cmeZBu-SSM8R7hrwEVxBJZ_AoASJ1486di5OTcOA37c4Vxsk0VPf1tYAW6pZ4tmHQ562oV0IUruyxNimygb7NsM11eiXj4BnhcJvBKa3cDMVPEZBOcaXvxb" alt="Course" />
+                                    </div>
+                                    <div className="p-5 flex flex-col flex-1 gap-2">
+                                        <h3 className="text-slate-900 dark:text-slate-100 leading-snug text-xl font-extrabold">CFO Leadership Program</h3>
+                                        <div className="mt-auto pt-4 flex items-center justify-between">
+                                            <span className="text-primary dark:text-slate-100 text-xl font-black">$499</span>
+                                            <button onClick={() => navigate('/checkout')} className="text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors bg-accent hover:bg-accent/90">Enroll Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const CheckoutPage = () => {
+            const navigate = useNavigate();
+            const handleCheckout = (e) => {
+                e.preventDefault();
+                navigate('/videos');
+            };
+
+            return (
+                <div className="flex h-auto min-h-screen w-full flex-col">
+                    <Header isLoggedIn={true} />
+                    <main className="flex-1 px-4 lg:px-40 py-10">
+                        <div className="max-w-[1000px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+                            <div className="lg:col-span-7 flex flex-col gap-8">
+                                <div>
+                                    <h1 className="font-black tracking-tight text-5xl mb-4">Checkout</h1>
+                                </div>
+                                <form onSubmit={handleCheckout} className="flex flex-col gap-4">
+                                    <div className="col-span-2">
+                                        <label className="block text-sm font-semibold mb-2">Cardholder Name</label>
+                                        <input className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" placeholder="John Doe" type="text" required />
+                                    </div>
+                                    <button type="submit" className="w-full py-4 bg-accent text-white font-bold rounded-xl transition-all shadow-lg shadow-primary/20 hover:bg-orange-600 mt-4">
+                                        Complete Purchase — $1,249.00
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const VideosPage = () => {
+            return (
+                <div className="flex h-auto min-h-screen w-full flex-col">
+                    <Header isLoggedIn={true} />
+                    <main className="flex flex-1 flex-col items-center py-10">
+                        <div className="w-full max-w-[1200px] px-6">
+                            <h1 className="font-bold tracking-tight text-slate-900 dark:text-white text-4xl mb-6">Elite CFO Training Preview</h1>
+                            <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-primary shadow-2xl">
+                                <div className="absolute inset-0 bg-cover bg-center opacity-60" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDS-kzuDNgi2s5kEI3vQxBVqLtU2n04z2o6fkjcMZNVe9OVw_SCE4FSkpTIa8wb7R9E4CEGTwbEwoXwF5QkeTi5274F_GzrnVP69kEsYP5tGzLxF9r_H_4HS_T43t0kykcW3K3qQKy6WeRcvmv5G-l5apa4dkPxcOwxqZ0UdfbK-iae8FWJh-jS-OB4L0V8WK6ZUuysoJZpspOOysqp3w7GjfDSk9exxx8JFFNT5YX_seCMzA1c46027g4IB6UnV5v-rD0NxxUqqweD")'}}></div>
+                                <div className="absolute inset-0 flex items-center justify-center">
+                                    <button className="flex items-center justify-center rounded-full size-20 bg-orange-500 text-white shadow-xl">
+                                        <span className="material-symbols-outlined text-[40px] fill-[1]">play_arrow</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const AboutPage = () => {
+            return (
+                <div className="flex h-auto min-h-screen w-full flex-col">
+                    <Header />
+                    <main className="flex flex-1 flex-col items-center">
+                        <div className="w-full max-w-[1200px] px-6 py-12 md:py-20 text-center">
+                            <h1 className="text-primary dark:text-slate-100 text-5xl md:text-7xl font-black leading-tight mb-6">
+                                Empowering <span className="text-accent-orange">financial leaders.</span>
+                            </h1>
+                            <p className="text-slate-600 dark:text-slate-400 text-lg md:text-xl max-w-3xl mx-auto">
+                                NextGen CFO is the premier destination for aspiring finance executives.
+                            </p>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/login" element={<LoginPage />} />
+                        <Route path="/catalog" element={<CatalogPage />} />
+                        <Route path="/checkout" element={<CheckoutPage />} />
+                        <Route path="/videos" element={<VideosPage />} />
+                        <Route path="/about" element={<AboutPage />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
